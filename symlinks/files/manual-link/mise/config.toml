@@ -1,6 +1,7 @@
 [tools]
 apm = "0.35.1"
 "github:jdx/jactionlint" = "2.7.0"
+gh = "2.106.0"
 ghq = "latest"
 node = "26.13.1"
 npm = "12.2.3"
