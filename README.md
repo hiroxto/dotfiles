@@ -15,7 +15,7 @@ UNIX / Linux / macOS 用の設定ファイル。
 このリポジトリを `~/dotfiles` に clone してセットアップ用スクリプトを実行する。
 
 ```bash
-$ git clone https://github.com/hiroxto/dotfiles ~/dotfiles
+$ git clone https://github.com/hiroxto/dotfiles.git ~/dotfiles
 $ cd ~/dotfiles
 $ zsh initialize.zsh
 ```

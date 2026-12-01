@@ -6,7 +6,7 @@
 
 set -eu
 
-DOTFILES_REPO="https://github.com/hiroxto/dotfiles"
+DOTFILES_REPO="https://github.com/hiroxto/dotfiles.git"
 DOTFILES_PATH="${HOME}/dotfiles"
 INITIALIZE_SCRIPT="initialize.zsh"
 
