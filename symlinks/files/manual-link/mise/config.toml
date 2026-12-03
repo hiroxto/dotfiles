@@ -1,5 +1,5 @@
 [tools]
-apm = "0.35.1"
+apm = "0.39.4"
 "github:jdx/jactionlint" = "2.7.0"
 gh = "2.106.0"
 ghq = "latest"
