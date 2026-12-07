@@ -57,6 +57,7 @@ manual_link_files=(
     claude/statusline-command.sh:.claude/statusline-command.sh
     ghostty/config:.config/ghostty/config
     mise/config.toml:.config/mise/config.toml
+    zed/settings.json:.config/zed/settings.json
 )
 
 for file in ${manual_link_files[@]}; do
