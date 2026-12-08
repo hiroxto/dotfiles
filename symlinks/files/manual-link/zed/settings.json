@@ -18,9 +18,15 @@
     "dock": "left"
   },
   "cli_default_open_behavior": "new_window",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
   "icon_theme": "Zed (Default)",
   "terminal": {
     "font_family": "HackGen Console",
+    "font_size": 13.0,
     "env": {},
     "cursor_shape": "bar",
     "blinking": "on"
@@ -65,6 +71,8 @@
     "k8s-crd-lsp": true,
     "kotlin": true,
     "kubernetes-snippets": true,
+    "log": true,
+    "make": true,
     "nginx": true,
     "oxc": true,
     "php": true,
