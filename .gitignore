@@ -5,10 +5,6 @@
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-.devcontainer/*
-!.devcontainer/recommended-devcontainer.json
-!.devcontainer/recommended-Dockerfile
-!.devcontainer/copy-devcontainer-files.sh
 
 .DS_Store
 .DS_Store?

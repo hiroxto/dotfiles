@@ -6,7 +6,6 @@ fi
 #
 # エイリアス関連
 #
-alias rmdir="rm -rf"
 alias repo="gh repo view -w"
 alias g="git"
 alias gb="git branch"
@@ -17,7 +16,7 @@ alias gbm="git branch -m"
 alias gco="git checkout"
 alias gp="git push"
 alias gw="git worktree"
-alias gpf="git gpf"
+alias gpf="git pf"
 
 #
 # setopt 関連

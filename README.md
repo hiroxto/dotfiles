@@ -87,12 +87,3 @@ dotfiles の `bin-dotfiles/` はパスが通っているので `pull-dotfiles` �
 ```bash
 $ pull-dotfiles
 ```
-
-## ローカル環境に影響を与えずに動作検証する
-
-下手に手を加えてローカル環境に影響を与えたくない時は VSCode の Remote Development で検証する。
-
-```bash
-# 設定ファイルをコピー
-$ ./.devcontainer/copy-devcontainer-files.sh
-```
