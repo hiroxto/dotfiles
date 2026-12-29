@@ -50,8 +50,6 @@
     wip = !"git add . && git commit -m 'wip'"
     # コミットする際のメールアドレスを表示する
     whoami = config user.email
-[http]
-    sslVerify = false
 [init]
     defaultBranch = main
 [pager]
