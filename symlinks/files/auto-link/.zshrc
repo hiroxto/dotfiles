@@ -6,7 +6,6 @@ fi
 #
 # エイリアス関連
 #
-alias rmdir="rm -rf"
 alias repo="gh repo view -w"
 alias g="git"
 alias gb="git branch"
