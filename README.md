@@ -48,7 +48,7 @@ dotfiles で設定される `.gitconfig` では PGP 署名の設定をしてい�
 `.gitconfig.local` に設定を書く事で dotfiles で同期をせずにローカルのみの設定をする事が可能な仕組みにしている。
 
 `.gitconfig.local` に `user.signingkey`，`gpg.program`，`commit.gpgsign`，`tag.gpgsign`を設定することで PGP 署名が出来るようになる。
-```
+```gitconfig
 [user]
     signingkey = <signingkey>
 [gpg]
@@ -66,14 +66,14 @@ dotfiles で設定される `.gitconfig` では PGP 署名の設定をしてい�
 `.gitconfig.local` で特定のディレクトリ以下では別の設定を読み込むようにする。
 ghq でリポジトリを管理する場合は以下のようになる。
 
-```
+```gitconfig
 [includeIf "gitdir:~/ghq/github.com/your-organization"]
     path = ~/.gitconfig.organization
 ```
 
 `.gitconfig.organization` を作成し， Organization での設定項目を書く。
 
-```
+```gitconfig
 [user]
     name = Foo Bar
     email = foo@example.com
