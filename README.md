@@ -28,9 +28,9 @@ $ zsh initialize.zsh
 $ bash -c "$(curl -s https://raw.githubusercontent.com/hiroxto/dotfiles/refs/heads/main/scripts/utils/auto-install.bash)"
 ```
 
-## シェルを切り替え
+## ログインシェルの切り替え
 
-ログインシェルが `zsh` になっていない場合， `chsh` を使ってログインシェルを `zsh` へ切り替える。
+ログインシェルが `zsh` になっていない場合，`chsh` を使って `zsh` に切り替える。
 切り替え後は一旦ログアウトする。
 
 ```bash
@@ -38,16 +38,16 @@ $ which zsh
 $ chsh
 ```
 
-## .gitconfig の追加設定 (コミットを作成する環境の場合は必須)
+## .gitconfig の追加設定
+
+`.gitconfig.local` に設定を書くことで，dotfiles で同期せずにローカルのみの設定を行える。
 
 ### PGP 署名の設定
 
-dotfiles で設定される `.gitconfig` では PGP 署名の設定をしていない。
-コミットを作成する場合は PGP 署名をしたいのでコミットを作成する環境では必ず設定する。
+dotfiles で設定される `.gitconfig` には PGP 署名の設定が含まれていない。
+コミットを作成する環境では PGP 署名を有効にするため，必ず設定する。
 
-`.gitconfig.local` に設定を書く事で dotfiles で同期をせずにローカルのみの設定をする事が可能な仕組みにしている。
-
-`.gitconfig.local` に `user.signingkey`，`gpg.program`，`commit.gpgsign`，`tag.gpgsign`を設定することで PGP 署名が出来るようになる。
+`.gitconfig.local` に `user.signingkey`，`gpg.program`，`commit.gpgsign`，`tag.gpgsign` を設定すると PGP 署名ができるようになる。
 ```gitconfig
 [user]
     signingkey = <signingkey>
@@ -59,19 +59,19 @@ dotfiles で設定される `.gitconfig` では PGP 署名の設定をしてい�
     gpgsign = true
 ```
 
-### Organization 毎の user 設定 (Organization のリポジトリでコミットする場合は必須)
+### Organization ごとの user 設定
 
-仕事でコミットを作成する場合は仕事で使っているメールアドレスを使いたいので別途設定する。
+仕事などで Organization のリポジトリにコミットを作成する場合は，その Organization で使うメールアドレスなどを必ず別途設定する。
 
-`.gitconfig.local` で特定のディレクトリ以下では別の設定を読み込むようにする。
-ghq でリポジトリを管理する場合は以下のようになる。
+`.gitconfig.local` で，特定のディレクトリ以下に対して別の設定を読み込むようにする。
+`ghq` でリポジトリを管理する場合は以下のようになる。
 
 ```gitconfig
 [includeIf "gitdir:~/ghq/github.com/your-organization"]
     path = ~/.gitconfig.organization
 ```
 
-`.gitconfig.organization` を作成し， Organization での設定項目を書く。
+`.gitconfig.organization` を作成し，Organization 用の設定項目を書く。
 
 ```gitconfig
 [user]
@@ -81,8 +81,8 @@ ghq でリポジトリを管理する場合は以下のようになる。
 
 ## 更新
 
-`bin-dotfiles/pull-dotfiles` コマンドを使うとdotfiles本体とdotfilesでインストールされているツール一式が更新される。
-dotfiles の `bin-dotfiles/` はパスが通っているので `pull-dotfiles` で実行可能。
+`bin-dotfiles/pull-dotfiles` コマンドを実行すると，dotfiles 本体と dotfiles でインストールされているツール一式が更新される。
+`bin-dotfiles/` にはパスが通っているため，`pull-dotfiles` だけで実行できる。
 
 ```bash
 $ pull-dotfiles
