@@ -42,6 +42,21 @@ $ chsh
 
 `.gitconfig.local` に設定を書くことで，dotfiles で同期せずにローカルのみの設定を行える。
 
+### GitHub CLI の設定
+
+GitHub への接続に HTTPS を使う場合は設定を推奨する。
+
+`gh auth login` でログインした後，`.gitconfig.local` に以下を追記する。
+
+```gitconfig
+[credential "https://github.com"]
+    helper =
+    helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+    helper =
+    helper = !gh auth git-credential
+```
+
 ### PGP 署名の設定
 
 dotfiles で設定される `.gitconfig` には PGP 署名の設定が含まれていない。
