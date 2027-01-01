@@ -1,3 +1,12 @@
 {
-    "extends": ["github>hiroxto/renovate-config"]
+    "extends": ["github>hiroxto/renovate-config"],
+    "packageRules": [
+        {
+            "description": "miseで管理するNode.jsの更新対象をLTSのバージョンに限定する。versioningのnodeは、LTSの期間に入ったバージョンだけを安定版と判定する。",
+            "matchManagers": ["mise"],
+            "matchPackageNames": ["node"],
+            "versioning": "node",
+            "ignoreUnstable": true
+        }
+    ]
 }
