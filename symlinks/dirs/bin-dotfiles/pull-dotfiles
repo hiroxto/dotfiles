@@ -27,10 +27,10 @@ git submodule update --init --recursive
 echo "Updated Prezto."
 
 if type mise > /dev/null 2>&1; then
-    echo "Updating mise tools."
-    echo "Running: mise upgrade"
-    mise upgrade
-    echo "Updated mise tools."
+    echo "Installing mise tools."
+    echo "Running: mise install"
+    mise install
+    echo "Installed mise tools."
 else
-    echo "[Warning] 'mise' command not found. Skipped updating mise tools."
+    echo "[Warning] 'mise' command not found. Skipped installing mise tools."
 fi
