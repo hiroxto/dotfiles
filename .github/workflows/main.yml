@@ -15,7 +15,7 @@ jobs:
               with:
                   persist-credentials: false
 
-            - name: Update packages list and install zsh
+            - name: Update package list and install zsh
               run: |
                 sudo apt update -y
                 sudo apt install -y zsh
@@ -27,7 +27,7 @@ jobs:
               # zsh -n に複数のファイルを渡すと先頭のファイルしか検査しないため、1ファイルずつ渡す
               run: |
                 for file in ./scripts/init/*.zsh; do
-                    echo "Check syntax: ${file}"
+                    echo "Checking syntax: ${file}"
                     zsh -n "${file}"
                 done
 

@@ -4,7 +4,7 @@ set -eu
 
 script_dir="${0:A:h}"
 
-print "Running dotfiles init scripts.\n"
+print "Running dotfiles initialization scripts.\n"
 
 for file in "${script_dir}"/scripts/init/*.zsh; do
     print "Running: ${file}"

@@ -32,7 +32,7 @@ if [ -n "$five_hour_pct" ]; then
   five_hour_left=$(awk -v p="$five_hour_pct" 'BEGIN { printf "%.0f", 100 - p }')
   if [ -n "$five_hour_resets_at" ]; then
     reset_time=$(date -r "$five_hour_resets_at" +%H:%M 2>/dev/null || date -d "@$five_hour_resets_at" +%H:%M 2>/dev/null)
-    five_hour_str=" | 5h ${five_hour_left}% left (reset ${reset_time})"
+    five_hour_str=" | 5h ${five_hour_left}% left (resets ${reset_time})"
   else
     five_hour_str=" | 5h ${five_hour_left}% left"
   fi
@@ -48,7 +48,7 @@ if [ -n "$weekly_pct" ]; then
   weekly_left=$(awk -v p="$weekly_pct" 'BEGIN { printf "%.0f", 100 - p }')
   if [ -n "$weekly_resets_at" ]; then
     weekly_reset_time=$(date -r "$weekly_resets_at" +"%m/%d %H:%M" 2>/dev/null || date -d "@$weekly_resets_at" +"%m/%d %H:%M" 2>/dev/null)
-    weekly_str=" | weekly ${weekly_left}% left (reset ${weekly_reset_time})"
+    weekly_str=" | weekly ${weekly_left}% left (resets ${weekly_reset_time})"
   else
     weekly_str=" | weekly ${weekly_left}% left"
   fi

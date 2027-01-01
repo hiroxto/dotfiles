@@ -10,7 +10,7 @@ DOTFILES_REPO="https://github.com/hiroxto/dotfiles.git"
 DOTFILES_PATH="${HOME}/dotfiles"
 INITIALIZE_SCRIPT="initialize.zsh"
 
-echo "Running hiroxto/dotfiles auto install script."
+echo "Running the hiroxto/dotfiles auto-install script."
 
 if ! type git > /dev/null 2>&1; then
     echo "[Error] 'git' command not found."

@@ -24,5 +24,5 @@ if type mise > /dev/null 2>&1; then
     echo "Installing mise tools."
     mise install
 else
-    echo "[Warning] 'mise' command not found. Skipped installing mise tools."
+    echo "[Warning] 'mise' command not found. Skipping mise tool installation."
 fi
