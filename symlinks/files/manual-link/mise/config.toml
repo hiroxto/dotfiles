@@ -1,12 +1,18 @@
 [tools]
+act = "latest"
 apm = "1.0.2"
 "github:jdx/arbitre" = "latest"
+awscli = "latest"
+direnv = "latest"
 gh = "latest"
 ghq = "latest"
+jq = "latest"
 node = "26.15.1"
 npm = "12.2.3"
 "npm:@playwright/cli" = "latest"
 python = "3.15.3"
+ripgrep = "latest"
 shellcheck = "latest"
+task = "latest"
 uv = "0.14.0"
 
