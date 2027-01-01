@@ -2,15 +2,22 @@
 
 set -eu
 
+create_directory() {
+    local dir="$1"
+
+    if [ ! -d "${dir}" ]; then
+        echo "Creating directory: ${dir}"
+        mkdir -p "${dir}"
+    fi
+}
+
 # link_to にファイルやシンボリックリンクが既にある場合は作成しない
 create_symlink() {
     local link_from="$1"
     local link_to="$2"
 
     # リンク切れのシンボリックリンクは -e が偽になるため、-L でも判定する
-    if [ -e "${link_to}" ] || [ -L "${link_to}" ]; then
-        echo "'${link_to}' already exists. Skipped creating a symbolic link."
-    else
+    if [ ! -e "${link_to}" ] && [ ! -L "${link_to}" ]; then
         ln -s "${link_from}" "${link_to}"
         echo "Created a symbolic link: ${link_to} -> ${link_from}"
     fi
@@ -19,8 +26,6 @@ create_symlink() {
 # ============================================================
 # dotfiles の symlinks/dirs 以下のディレクトリをリンク
 # ============================================================
-
-echo "Creating symbolic links to directories."
 
 dirs=(
     bin-dotfiles
@@ -33,8 +38,7 @@ for dir in ${dirs[@]}; do
 
     link_to_dir="${link_to:h}"
 
-    echo "Creating directory: ${link_to_dir}"
-    mkdir -p ${link_to_dir}
+    create_directory ${link_to_dir}
 
     create_symlink ${link_from} ${link_to}
 done
@@ -42,8 +46,6 @@ done
 # ============================================================
 # dotfiles の symlinks/files 以下のファイルをリンク
 # ============================================================
-
-echo "Creating symbolic links to files."
 
 # dotfiles の symlinks/files/auto-link 以下に入っているファイルを自動でリンク
 for link_from in ${HOME}/dotfiles/symlinks/files/auto-link/*(DN); do
@@ -65,8 +67,7 @@ for file in ${manual_link_files[@]}; do
     link_to="${HOME}/${file#*:}"
     link_to_dir="${link_to:h}"
 
-    echo "Creating directory: ${link_to_dir}"
-    mkdir -p ${link_to_dir}
+    create_directory ${link_to_dir}
 
     create_symlink ${link_from} ${link_to}
 done
@@ -75,13 +76,10 @@ done
 # prezto をインストールし、設定ファイルをリンク
 # ============================================================
 
-echo "Installing Prezto."
-
 zprezto_dir="${HOME}/.zprezto"
 
-if [ -d ${zprezto_dir} ]; then
-    echo "Prezto is already installed. Skipped installation."
-else
+if [ ! -d ${zprezto_dir} ]; then
+    echo "Installing Prezto."
     git clone --recursive https://github.com/sorin-ionescu/prezto ${zprezto_dir}
 fi
 
