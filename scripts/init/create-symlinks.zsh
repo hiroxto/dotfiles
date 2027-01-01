@@ -83,7 +83,6 @@ if [ ! -d ${zprezto_dir} ]; then
     git clone --recursive https://github.com/sorin-ionescu/prezto ${zprezto_dir}
 fi
 
-echo "Creating symbolic links to Prezto config files."
 setopt EXTENDED_GLOB
 for rcfile in "${ZDOTDIR:-$HOME}"/.zprezto/runcoms/^README.md(.N); do
     link_to="${ZDOTDIR:-$HOME}/.${rcfile:t}"
